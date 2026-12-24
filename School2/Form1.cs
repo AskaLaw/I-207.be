@@ -33,10 +33,10 @@ namespace School2
             dataGridView1.DataSource = clsDataOperations.GetData("Select * from students");
         }
         BindingSource bindingSource = new BindingSource(); //класс для объявление и создание экземпляра BindingSource — компонента-посредника между источником данных (DataTable) и потребителем (DataGridView).
-        void GetData (string poisk) //счиает кол-во строчек
+        void GetData (string poisk) //счиает кол-во строчек //он загружает данные в таблицу и обновляет счётчик
         {
-            dataGridView1.DataSource = clsDataOperations.GetData("Select * from students " + poisk);
-            txtBingsourse.Text = $"{1} from {bindingSource.Count}";
+            dataGridView1.DataSource = clsDataOperations.GetData("Select * from students " + poisk); //Конкатенация строк → собирается SQL-запрос. Вызывает метод класса DataOperations → возвращает DataTable
+            txtBingsourse.Text = $"{1} from {bindingSource.Count}"; //Привязывает таблицу к гриду — данные появляются на форме
         }
 
         private void button10_Click(object sender, EventArgs e) //RefreshDat передает пустую строку без фильтра
@@ -44,7 +44,7 @@ namespace School2
             GetData("");
         }
 
-        private void button9_Click(object sender, EventArgs e) //кнопка поиска
+        private void button9_Click(object sender, EventArgs e) //кнопка поиска/фильтроация
         {
             GetData("where Name Like '%" + button9.Text + "%'");
         }

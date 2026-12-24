@@ -15,9 +15,9 @@ namespace School2
                     "Persist Security Info=False;" + //Не возвращать пароль после открытия (безопаснее)
                     "Initial Catalog=Student_Bebe;  " +
                     "Data Source=KLABSQLW19S1,49172");
-        SqlDataAdapter _adapter;
+        SqlDataAdapter _adapter; //Объявляет поле для адаптера данных
 
-        DataTable _dt;
+        DataTable _dt; //Объявляет поле для таблицы с данными
 
         private void GeneratsCommands(string SelectCommand) //центральный метод
         {
@@ -39,7 +39,7 @@ namespace School2
         }
         public int SaveAll()
         {
-            var Rows = _adapter.Update(_dt);
+            var Rows = _adapter.Update(_dt); //сохранение всех изменений из DataTable обратно в базу данных и получение количества реально изменённых строк
             return Rows;
         }
     }
