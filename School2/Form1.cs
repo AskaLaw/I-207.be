@@ -16,21 +16,38 @@ namespace School2
         {
             InitializeComponent();
         }
-        DataOperations clsDataOperations = new DataOperations();
+        DataOperations clsDataOperations = new DataOperations(); //класс для SQL таблицы
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button1_Click(object sender, EventArgs e) //кнопка save
         {
             clsDataOperations.SaveAll();
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        private void Form1_Load(object sender, EventArgs e) //вызывает таблицу
         {
             dataGridView1.DataSource = clsDataOperations.GetData("Select * from students");
         }
+        BindingSource bindingSource = new BindingSource(); //класс для объявление и создание экземпляра BindingSource — компонента-посредника между источником данных (DataTable) и потребителем (DataGridView).
+        void GetData (string poisk) //счиает кол-во строчек
+        {
+            dataGridView1.DataSource = clsDataOperations.GetData("Select * from students " + poisk);
+            txtBingsourse.Text = $"{1} from {bindingSource.Count}";
+        }
+
+        private void button10_Click(object sender, EventArgs e) //RefreshDat передает пустую строку без фильтра
+        {
+            GetData("");
+        }
+
+        private void button9_Click(object sender, EventArgs e) //кнопка поиска
+        {
+            GetData("where Name Like '%" + button9.Text + "%'");
+        }
+
     }
 }

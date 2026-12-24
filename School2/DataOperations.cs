@@ -10,30 +10,30 @@ namespace School2
 {
     internal class DataOperations
     {
-        SqlConnection _con = new SqlConnection("TrustServerCertificate=True;" +
-                    "Integrated Security=True;" +
-                    "Persist Security Info=False;" +
+        SqlConnection _con = new SqlConnection("TrustServerCertificate=True;" + //обход ошибки доверия
+                    "Integrated Security=True;" +  //без логина/пароля
+                    "Persist Security Info=False;" + //Не возвращать пароль после открытия (безопаснее)
                     "Initial Catalog=Student_Bebe;  " +
                     "Data Source=KLABSQLW19S1,49172");
         SqlDataAdapter _adapter;
 
         DataTable _dt;
 
-        private void GeneratsCommands(string SelectCommand)
+        private void GeneratsCommands(string SelectCommand) //центральный метод
         {
-            _adapter = new SqlDataAdapter(SelectCommand, _con);
+            _adapter = new SqlDataAdapter(SelectCommand, _con); //Создаёт адаптер с SELECT-командой
             if (_con.State != ConnectionState.Open)
                 _con.Open();
-            SqlCommandBuilder _cmdBuilder = new SqlCommandBuilder(_adapter);
+            SqlCommandBuilder _cmdBuilder = new SqlCommandBuilder(_adapter); //'автогенератор' команд
             _adapter.DeleteCommand = _cmdBuilder.GetDeleteCommand(true);
             _adapter.InsertCommand = _cmdBuilder.GetInsertCommand(true);
             _adapter.UpdateCommand = _cmdBuilder.GetUpdateCommand(true);
         }
         public DataTable GetData(string SelectCommand)
         {
-            GeneratsCommands(SelectCommand);
-            _dt = new DataTable();
-            _adapter.Fill(_dt);
+            GeneratsCommands(SelectCommand); //настраиваем адаптер
+            _dt = new DataTable(); // новая пустая таблица
+            _adapter.Fill(_dt); // выполняем SELECT и наполняем
             return _dt;
 
         }
